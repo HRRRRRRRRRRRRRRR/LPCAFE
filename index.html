@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="음악이 흐르는 LP 카페 — Groove Café. 빈티지 레코드와 스페셜티 커피가 만나는 공간.">
+  <title>GROOVE CAFÉ — 음악이 흐르는 공간</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232C1810'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23C8A96E' stroke-width='2'/><circle cx='50' cy='50' r='8' fill='%23C8A96E'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ════════════════ NAVBAR ════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18.5" stroke="#C8A96E" stroke-width="1"/>
+          <circle cx="20" cy="20" r="12" stroke="#C8A96E" stroke-width=".6" stroke-dasharray="2.5 2.5"/>
+          <circle cx="20" cy="20" r="6" stroke="#C8A96E" stroke-width=".6"/>
+          <circle cx="20" cy="20" r="2.5" fill="#C8A96E"/>
+        </svg>
+        <span class="nav-logo-text">GROOVE <span>CAFÉ</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">홈</a></li>
+        <li><a href="menu.html">메뉴</a></li>
+        <li><a href="location.html">오시는길</a></li>
+      </ul>
+
+      <button class="nav-hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button class="mobile-menu-close" aria-label="닫기">✕</button>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">홈</a></li>
+      <li><a href="menu.html">메뉴</a></li>
+      <li><a href="location.html">오시는길</a></li>
+    </ul>
+  </div>
+
+  <!-- ════════════════ HERO ════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- LP Record -->
+    <div class="hero-record" aria-hidden="true">
+      <div class="record-disc">
+        <div class="record-label">
+          <span class="record-label-text">GROOVE<br>CAFÉ<br>SIDE A</span>
+          <div class="record-hole"></div>
+        </div>
+        <div class="record-groove"></div>
+      </div>
+      <div class="tonearm"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">LP Café &nbsp;·&nbsp; Seoul, Korea</p>
+        <h1 class="hero-title">
+          음악이 <em>흐르는</em><br>
+          그 공간
+        </h1>
+        <p class="hero-subtitle">
+          빈티지 LP 레코드와 함께하는 특별한 커피 한 잔.<br>
+          소리와 향이 만나는 곳, Groove Café.
+        </p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn-primary">메뉴 보기</a>
+          <a href="location.html" class="btn btn-outline">오시는길 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TICKER ════════════════ -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Vinyl Records &amp; Coffee</span>
+      <span class="ticker-item">매일 오전 11시 — 오후 10시 영업</span>
+      <span class="ticker-item">Live DJ Session · 매주 금요일</span>
+      <span class="ticker-item">Specialty Coffee · Handcrafted Drinks</span>
+      <span class="ticker-item">Record Listening Bar · Mapo-gu Seoul</span>
+    </div>
+  </div>
+
+  <!-- ════════════════ ABOUT ════════════════ -->
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Visual column -->
+        <div class="about-visual fade-left">
+          <div class="about-img">
+            <div class="mini-record"></div>
+          </div>
+          <div class="about-accent"></div>
+
+          <div class="about-stats stagger-group" style="margin-top:32px;">
+            <div class="stat-box">
+              <span class="stat-num" data-target="500">0</span>
+              <span class="stat-lbl">LP 레코드 보유</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-target="30">0</span>
+              <span class="stat-lbl">시그니처 메뉴</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-target="5">0</span>
+              <span class="stat-lbl">창업 년수</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-target="4.9">0</span>
+              <span class="stat-lbl">평균 별점</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="about-text fade-right">
+          <span class="label">Our Story</span>
+          <h2 class="section-title">음악과 커피가<br>만나는 순간</h2>
+          <p>
+            Groove Café는 LP 레코드 문화와 스페셜티 커피를 사랑하는
+            이들이 모여 탄생한 공간입니다. 1960년대부터 현재까지
+            다양한 장르의 LP 레코드 500여 장이 선반을 가득 채우고,
+            매일 다른 음악이 공간에 흐릅니다.
+          </p>
+          <p>
+            우드 인테리어와 빈티지 턴테이블이 어우러진 따뜻한 공간에서
+            직접 로스팅한 원두로 만든 커피 한 잔을 즐겨보세요.
+            음악이 흐르는 그 순간, 일상이 특별해집니다.
+          </p>
+          <a href="menu.html" class="btn btn-dark">메뉴 살펴보기 →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FEATURED MENU ════════════════ -->
+  <section class="featured">
+    <div class="container">
+      <div class="featured-header fade-up">
+        <div>
+          <span class="label">Signature Menu</span>
+          <h2 class="section-title">시그니처 드링크</h2>
+        </div>
+        <a href="menu.html" class="btn btn-outline">전체 메뉴 보기 →</a>
+      </div>
+
+      <div class="featured-grid stagger-group">
+
+        <div class="feat-card">
+          <div class="feat-card-thumb">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                 alt="Groove Latte" loading="lazy" onerror="featImgError(this)">
+          </div>
+          <div class="feat-card-body">
+            <p class="feat-card-tag">Coffee</p>
+            <h3 class="feat-card-name">Groove Latte</h3>
+            <p class="feat-card-desc">에스프레소와 오트밀크의 조화. 은은한 헤이즐넛 향이 깊게 퍼지는 시그니처 라테.</p>
+            <span class="feat-card-price">₩ 7,500</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-card-thumb">
+            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80"
+                 alt="Vinyl Matcha" loading="lazy" onerror="featImgError(this)">
+          </div>
+          <div class="feat-card-body">
+            <p class="feat-card-tag">Non-Coffee</p>
+            <h3 class="feat-card-name">Vinyl Matcha</h3>
+            <p class="feat-card-desc">교토산 최고급 말차와 홋카이도 우유를 블렌딩한 깊고 진한 말차 라테.</p>
+            <span class="feat-card-price">₩ 8,000</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-card-thumb">
+            <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=600&q=80"
+                 alt="B-Side Basque Cake" loading="lazy" onerror="featImgError(this)">
+          </div>
+          <div class="feat-card-body">
+            <p class="feat-card-tag">Dessert</p>
+            <h3 class="feat-card-name">B-Side Basque Cake</h3>
+            <p class="feat-card-desc">LP 레이블에서 영감을 받은 바스크 치즈케이크. 겉은 바삭, 속은 촉촉하게.</p>
+            <span class="feat-card-price">₩ 9,000</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TODAY'S LP ════════════════ -->
+  <section class="lp-section" id="lp-today">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="lp-header fade-up">
+        <span class="label">Today's Recommendation</span>
+        <h2 class="section-title">오늘의 LP</h2>
+        <p>Groove Café가 매일 엄선하는 오늘의 LP. 지금 이 순간, 공간을 채우는 음악.</p>
+      </div>
+
+      <!-- Now Playing -->
+      <div class="now-playing-wrap fade-up">
+        <!-- Spinning record -->
+        <div class="np-record" aria-hidden="true">
+          <div class="np-record-label">
+            <span class="np-label-text">KIND<br>OF<br>BLUE</span>
+          </div>
+          <div class="np-record-hole"></div>
+        </div>
+
+        <!-- Info -->
+        <div class="np-info">
+          <div class="np-indicator">
+            <div class="np-dot"></div>
+            <span class="np-playing-label">지금 재생 중</span>
+            <div class="equalizer">
+              <div class="eq-b"></div>
+              <div class="eq-b"></div>
+              <div class="eq-b"></div>
+              <div class="eq-b"></div>
+              <div class="eq-b"></div>
+            </div>
+          </div>
+          <h3 class="np-album-name">Kind of Blue</h3>
+          <p class="np-artist-name">Miles Davis</p>
+          <p class="np-meta-line">1959 &nbsp;·&nbsp; Jazz &nbsp;·&nbsp; Columbia Records</p>
+          <blockquote class="np-quote">
+            "음악의 역사를 영원히 바꾼 마일스 데이비스의 걸작.<br>
+            모달 재즈의 시작이 된 이 앨범과 함께,<br>
+            오늘 하루도 특별해지길 바랍니다."
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Mood Picks -->
+      <p class="lp-picks-heading">오늘의 무드별 추천</p>
+      <div class="lp-picks-grid stagger-group">
+
+        <div class="lp-pick-card">
+          <div class="lp-pick-cover"
+               style="background:linear-gradient(135deg,#3a2a10,#7a5a20,#5a3a10);">
+          </div>
+          <div>
+            <p class="lp-pick-mood">☀️ 아침 커피와 함께</p>
+            <p class="lp-pick-album">Chet Baker Sings</p>
+            <p class="lp-pick-artist">Chet Baker</p>
+            <p class="lp-pick-year">1954 · Jazz / Vocal</p>
+          </div>
+        </div>
+
+        <div class="lp-pick-card">
+          <div class="lp-pick-cover"
+               style="background:linear-gradient(135deg,#1e2e1a,#3a5a2a,#2a4020);">
+          </div>
+          <div>
+            <p class="lp-pick-mood">🌤 오후 여유롭게</p>
+            <p class="lp-pick-album">Come Away With Me</p>
+            <p class="lp-pick-artist">Norah Jones</p>
+            <p class="lp-pick-year">2002 · Jazz / Soul</p>
+          </div>
+        </div>
+
+        <div class="lp-pick-card">
+          <div class="lp-pick-cover"
+               style="background:linear-gradient(135deg,#12123a,#1e1e5a,#2a1a40);">
+          </div>
+          <div>
+            <p class="lp-pick-mood">🌙 저녁의 감성으로</p>
+            <p class="lp-pick-album">Waltz for Debby</p>
+            <p class="lp-pick-artist">Bill Evans Trio</p>
+            <p class="lp-pick-year">1961 · Jazz / Piano</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ LP / FOOTER 구분선 ════════════════ -->
+  <div style="
+    background: var(--espresso);
+    padding: 48px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  ">
+    <div style="width:60px;height:1px;background:rgba(200,169,110,.25);"></div>
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" opacity=".45">
+      <circle cx="20" cy="20" r="18.5" stroke="#C8A96E" stroke-width="1"/>
+      <circle cx="20" cy="20" r="12" stroke="#C8A96E" stroke-width=".6" stroke-dasharray="2.5 2.5"/>
+      <circle cx="20" cy="20" r="6" stroke="#C8A96E" stroke-width=".6"/>
+      <circle cx="20" cy="20" r="2.5" fill="#C8A96E"/>
+    </svg>
+    <div style="width:60px;height:1px;background:rgba(200,169,110,.25);"></div>
+  </div>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <p class="footer-logo">GROOVE <span>CAFÉ</span></p>
+          <p class="footer-tagline">
+            음악이 흐르는 곳에서,<br>
+            커피 한 잔의 여유를.
+          </p>
+          <div class="footer-social">
+            <div class="social-icon">IG</div>
+            <div class="social-icon">YT</div>
+            <div class="social-icon">FB</div>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="menu.html">메뉴</a></li>
+            <li><a href="location.html">오시는길</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Hours</p>
+          <div class="footer-info">
+            <p>평일 &nbsp;11:00 – 22:00</p>
+            <p>주말 &nbsp;10:00 – 23:00</p>
+            <p style="font-size:.8rem;opacity:.55;margin-top:8px;">
+              매월 첫째 월요일 정기휴무
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-heading">Contact</p>
+          <div class="footer-info">
+            <p>서울특별시 마포구<br>어울마당로 123</p>
+            <p style="margin-top:10px;">Tel. 02-000-0000</p>
+            <p>hello@groovecafe.kr</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 Groove Café. All rights reserved.</p>
+        <p class="footer-copy">Portfolio Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="맨 위로">↑</button>
+
+  <script src="script.js"></script>
+  <script>
+    // 시그니처 카드 이미지 로드 실패 시 로고 폴백
+    function featImgError(img) {
+      const wrap = img.parentElement;
+      wrap.innerHTML = `
+        <div style="
+          width:100%; height:100%;
+          background:linear-gradient(145deg,#2C1810,#3D2015);
+          display:flex; flex-direction:column;
+          align-items:center; justify-content:center; gap:12px;
+        ">
+          <svg width="48" height="48" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18.5" stroke="#C8A96E" stroke-width="1"/>
+            <circle cx="20" cy="20" r="12" stroke="#C8A96E" stroke-width=".6" stroke-dasharray="2.5 2.5"/>
+            <circle cx="20" cy="20" r="6" stroke="#C8A96E" stroke-width=".6"/>
+            <circle cx="20" cy="20" r="2.5" fill="#C8A96E"/>
+          </svg>
+          <p style="
+            font-family:'Playfair Display',serif;
+            font-size:.82rem; font-weight:700;
+            color:#C8A96E; letter-spacing:.18em;
+            text-align:center; line-height:1.6; margin:0;
+          ">GROOVE<br><span style="color:rgba(245,230,200,.55);font-size:.68rem;letter-spacing:.22em;">CAFÉ</span></p>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

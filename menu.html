@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Groove Café 메뉴 — 커피, 논커피, 푸드, 디저트">
+  <title>메뉴 — GROOVE CAFÉ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232C1810'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23C8A96E' stroke-width='2'/><circle cx='50' cy='50' r='8' fill='%23C8A96E'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ════════════════ NAVBAR ════════════════ -->
+  <nav class="navbar scrolled-force scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18.5" stroke="#C8A96E" stroke-width="1"/>
+          <circle cx="20" cy="20" r="12" stroke="#C8A96E" stroke-width=".6" stroke-dasharray="2.5 2.5"/>
+          <circle cx="20" cy="20" r="6" stroke="#C8A96E" stroke-width=".6"/>
+          <circle cx="20" cy="20" r="2.5" fill="#C8A96E"/>
+        </svg>
+        <span class="nav-logo-text">GROOVE <span>CAFÉ</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="menu.html" class="active">메뉴</a></li>
+        <li><a href="location.html">오시는길</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button class="mobile-menu-close">✕</button>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">홈</a></li>
+      <li><a href="menu.html">메뉴</a></li>
+      <li><a href="location.html">오시는길</a></li>
+    </ul>
+  </div>
+
+  <!-- ════════════════ PAGE HERO ════════════════ -->
+  <div class="page-hero">
+    <div class="page-hero-bg-grain"></div>
+    <div class="container page-hero-inner">
+      <p class="page-hero-kicker">Our Menu</p>
+      <h1 class="page-hero-title">메뉴</h1>
+      <p class="page-hero-sub">정성스럽게 엄선한 원두와 재료로 만든 시그니처 메뉴들. 메뉴를 클릭하면 상세 소개를 볼 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════ MENU SECTION ════════════════ -->
+  <section class="menu-section">
+    <div class="container">
+
+      <!-- Search Bar -->
+      <div class="search-wrap fade-up">
+        <input
+          type="search"
+          id="menuSearch"
+          class="search-input"
+          placeholder="메뉴 이름으로 검색하세요  (예: latte, 말차, 브라우니)"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs fade-up">
+        <button class="cat-btn active" data-cat="all">전체</button>
+        <button class="cat-btn" data-cat="coffee">커피</button>
+        <button class="cat-btn" data-cat="non-coffee">논커피</button>
+        <button class="cat-btn" data-cat="food">푸드</button>
+        <button class="cat-btn" data-cat="dessert">디저트</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- ── COFFEE ── -->
+        <div class="menu-card" data-cat="coffee" data-id="groove-latte"
+             data-name="groove latte 그루브 라테 coffee 커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                 alt="Groove Latte" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Coffee</p>
+            <h3 class="menu-card-name">Groove Latte</h3>
+            <p class="menu-card-name-kr">그루브 라테</p>
+            <p class="menu-card-desc">에스프레소와 오트밀크의 완벽한 조화. 은은한 헤이즐넛 향이 특징.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 7,500</span>
+              <span class="menu-badge">Signature</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="coffee" data-id="espresso"
+             data-name="espresso 에스프레소 coffee 커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80"
+                 alt="Espresso" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Coffee</p>
+            <h3 class="menu-card-name">Espresso</h3>
+            <p class="menu-card-name-kr">에스프레소</p>
+            <p class="menu-card-desc">에티오피아 예가체프 원두를 직접 로스팅한 싱글 오리진 에스프레소.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 4,500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="coffee" data-id="cold-brew"
+             data-name="cold brew 콜드브루 콜드 브루 coffee 커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1509042239860-f519d6859626?auto=format&fit=crop&w=600&q=80"
+                 alt="Cold Brew" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Coffee</p>
+            <h3 class="menu-card-name">Cold Brew</h3>
+            <p class="menu-card-name-kr">콜드 브루</p>
+            <p class="menu-card-desc">24시간 저온 추출한 콜드 브루. 부드럽고 깊은 풍미가 오래 남는다.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 7,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="coffee" data-id="americano"
+             data-name="americano 아메리카노 coffee 커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80"
+                 alt="Americano" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Coffee</p>
+            <h3 class="menu-card-name">Americano</h3>
+            <p class="menu-card-name-kr">아메리카노</p>
+            <p class="menu-card-desc">깔끔하고 진한 에스프레소에 정제수를 더한 클래식 아메리카노.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 5,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="coffee" data-id="caramel-macchiato"
+             data-name="caramel macchiato 카라멜 마끼아또 카라멜마끼아또 coffee 커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?auto=format&fit=crop&w=600&q=80"
+                 alt="Caramel Macchiato" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Coffee</p>
+            <h3 class="menu-card-name">Caramel Macchiato</h3>
+            <p class="menu-card-name-kr">카라멜 마끼아또</p>
+            <p class="menu-card-desc">풍부한 밀크폼 위에 홈메이드 카라멜 소스를 얹은 달콤한 음료.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 7,500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="coffee" data-id="flat-white"
+             data-name="flat white 플랫화이트 플랫 화이트 coffee 커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80"
+                 alt="Flat White" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Coffee</p>
+            <h3 class="menu-card-name">Flat White</h3>
+            <p class="menu-card-name-kr">플랫 화이트</p>
+            <p class="menu-card-desc">리스트레토 에스프레소에 마이크로폼 밀크를 부어 만든 진하고 부드러운 커피.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 6,500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── NON-COFFEE ── -->
+        <div class="menu-card" data-cat="non-coffee" data-id="vinyl-matcha"
+             data-name="vinyl matcha 바이닐 말차 말차 matcha non-coffee 논커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80"
+                 alt="Vinyl Matcha" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Non-Coffee</p>
+            <h3 class="menu-card-name">Vinyl Matcha</h3>
+            <p class="menu-card-name-kr">바이닐 말차</p>
+            <p class="menu-card-desc">교토산 최고급 말차와 홋카이도 우유를 블렌딩. 진하고 깊은 말차 라테.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 8,000</span>
+              <span class="menu-badge">Signature</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="non-coffee" data-id="barley-latte"
+             data-name="roasted barley latte 보리 라테 보리라테 non-coffee 논커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+                 alt="Roasted Barley Latte" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Non-Coffee</p>
+            <h3 class="menu-card-name">Roasted Barley Latte</h3>
+            <p class="menu-card-name-kr">구수한 보리 라테</p>
+            <p class="menu-card-desc">구수하게 볶은 보리와 크리미한 우유의 조화. 한국적 감성의 따뜻한 라테.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 7,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="non-coffee" data-id="strawberry-milk"
+             data-name="strawberry milk 딸기 우유 딸기우유 non-coffee 논커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"
+                 alt="Strawberry Milk" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Non-Coffee</p>
+            <h3 class="menu-card-name">Strawberry Milk</h3>
+            <p class="menu-card-name-kr">딸기 우유</p>
+            <p class="menu-card-desc">제철 딸기로 만든 홈메이드 딸기청과 신선한 우유의 달콤한 만남.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 8,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="non-coffee" data-id="earl-grey"
+             data-name="earl grey latte 얼그레이 라테 얼그레이라테 non-coffee 논커피">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80"
+                 alt="Earl Grey Latte" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Non-Coffee</p>
+            <h3 class="menu-card-name">Earl Grey Latte</h3>
+            <p class="menu-card-name-kr">얼그레이 라테</p>
+            <p class="menu-card-desc">고급 얼그레이 찻잎을 우려낸 따뜻하고 향긋한 밀크티 라테.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 7,500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── FOOD ── -->
+        <div class="menu-card" data-cat="food" data-id="club-sandwich"
+             data-name="groove club sandwich 그루브 클럽 샌드위치 샌드위치 food 푸드">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=600&q=80"
+                 alt="Groove Club Sandwich" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Food</p>
+            <h3 class="menu-card-name">Groove Club Sandwich</h3>
+            <p class="menu-card-name-kr">그루브 클럽 샌드위치</p>
+            <p class="menu-card-desc">홈베이킹 치아바타에 훈제 치킨, 아보카도, 루꼴라를 듬뿍 넣은 샌드위치.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 13,000</span>
+              <span class="menu-badge">Best</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="food" data-id="granola-bowl"
+             data-name="granola bowl 그래놀라 볼 food 푸드">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1543352634-99a5d50ae78e?auto=format&fit=crop&w=600&q=80"
+                 alt="Granola Bowl" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Food</p>
+            <h3 class="menu-card-name">Granola Bowl</h3>
+            <p class="menu-card-name-kr">그래놀라 볼</p>
+            <p class="menu-card-desc">직접 만든 그래놀라에 계절 과일과 요거트를 곁들인 건강한 한 끼.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 11,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="food" data-id="cheese-toast"
+             data-name="triple cheese toast 트리플 치즈 토스트 치즈토스트 food 푸드">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=80"
+                 alt="Triple Cheese Toast" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Food</p>
+            <h3 class="menu-card-name">Triple Cheese Toast</h3>
+            <p class="menu-card-name-kr">트리플 치즈 토스트</p>
+            <p class="menu-card-desc">세 가지 치즈와 허브버터를 바른 사워도우 토스트. 커피와 환상의 궁합.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 9,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── DESSERT ── -->
+        <div class="menu-card" data-cat="dessert" data-id="basque-cake"
+             data-name="b-side basque cake 비사이드 바스크 케이크 치즈케이크 dessert 디저트">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=600&q=80"
+                 alt="B-Side Basque Cake" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Dessert</p>
+            <h3 class="menu-card-name">B-Side Basque Cake</h3>
+            <p class="menu-card-name-kr">비사이드 바스크 케이크</p>
+            <p class="menu-card-desc">LP 레이블에서 영감을 받은 바스크 치즈케이크. 겉은 바삭, 속은 촉촉.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 9,000</span>
+              <span class="menu-badge">Signature</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="dessert" data-id="creme-brulee"
+             data-name="creme brulee 크렘 브륄레 크렘브륄레 dessert 디저트">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=600&q=80"
+                 alt="Crème Brûlée" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Dessert</p>
+            <h3 class="menu-card-name">Crème Brûlée</h3>
+            <p class="menu-card-name-kr">크렘 브륄레</p>
+            <p class="menu-card-desc">바닐라빈이 가득한 정통 프랑스식 크렘 브륄레. 주문 즉시 토치로 마무리.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 10,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="dessert" data-id="dark-brownie"
+             data-name="dark chocolate brownie 다크 초코 브라우니 브라우니 dessert 디저트">
+          <div class="menu-card-thumb">
+            <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=600&q=80"
+                 alt="Dark Chocolate Brownie" loading="lazy" onerror="menuImgError(this)">
+          </div>
+          <div class="menu-card-body">
+            <p class="menu-card-tag">Dessert</p>
+            <h3 class="menu-card-name">Dark Chocolate Brownie</h3>
+            <p class="menu-card-name-kr">다크 초코 브라우니</p>
+            <p class="menu-card-desc">벨기에 다크 초콜릿으로 만든 진하고 촉촉한 브라우니. 바닐라 아이스크림과 함께.</p>
+            <div class="menu-card-foot">
+              <span class="menu-card-price">₩ 8,500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- No results -->
+        <div class="no-results" id="noResults">
+          <div class="no-results-icon">🔍</div>
+          <p>검색 결과가 없습니다.<br>다른 키워드로 검색해보세요.</p>
+        </div>
+
+      </div><!-- #menuGrid -->
+    </div>
+  </section>
+
+  <!-- ════════════════ MENU MODAL ════════════════ -->
+  <div class="menu-modal" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-overlay"></div>
+    <div class="modal-box">
+      <!-- Image column -->
+      <div class="modal-img-col">
+        <img id="mImg" src="" alt="" loading="lazy" onerror="menuImgError(this)">
+        <span class="modal-cat-chip" id="mCatChip"></span>
+        <span class="modal-sig-chip" id="mSigChip"></span>
+      </div>
+      <!-- Info column -->
+      <div class="modal-info-col">
+        <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+        <p class="modal-tag" id="mTag"></p>
+        <h2 class="modal-title" id="mTitle"></h2>
+        <p class="modal-title-kr" id="mTitleKr"></p>
+        <div class="modal-rule"></div>
+        <p class="modal-desc-text" id="mDesc"></p>
+        <div class="modal-foot">
+          <span class="modal-price-tag" id="mPrice"></span>
+          <span class="modal-allergen" id="mAllergen"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo">GROOVE <span>CAFÉ</span></p>
+          <p class="footer-tagline">음악이 흐르는 곳에서,<br>커피 한 잔의 여유를.</p>
+          <div class="footer-social">
+            <div class="social-icon">IG</div>
+            <div class="social-icon">YT</div>
+            <div class="social-icon">FB</div>
+          </div>
+        </div>
+        <div>
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="menu.html">메뉴</a></li>
+            <li><a href="location.html">오시는길</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Hours</p>
+          <div class="footer-info">
+            <p>평일 &nbsp;11:00 – 22:00</p>
+            <p>주말 &nbsp;10:00 – 23:00</p>
+            <p style="font-size:.8rem;opacity:.55;margin-top:8px;">매월 첫째 월요일 정기휴무</p>
+          </div>
+        </div>
+        <div>
+          <p class="footer-heading">Contact</p>
+          <div class="footer-info">
+            <p>서울특별시 마포구<br>어울마당로 123</p>
+            <p style="margin-top:10px;">Tel. 02-000-0000</p>
+            <p>hello@groovecafe.kr</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 Groove Café. All rights reserved.</p>
+        <p class="footer-copy">Portfolio Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="맨 위로">↑</button>
+  <script src="script.js"></script>
+  <script>
+    // 사진 로드 실패 시 GROOVE CAFÉ 로고로 대체
+    function menuImgError(img) {
+      const wrap = img.parentElement;
+      wrap.innerHTML = `
+        <div style="
+          width:100%; height:100%;
+          background:linear-gradient(145deg,#2C1810,#3D2015);
+          display:flex; flex-direction:column;
+          align-items:center; justify-content:center; gap:12px;
+        ">
+          <svg width="44" height="44" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18.5" stroke="#C8A96E" stroke-width="1"/>
+            <circle cx="20" cy="20" r="12" stroke="#C8A96E" stroke-width=".6" stroke-dasharray="2.5 2.5"/>
+            <circle cx="20" cy="20" r="6" stroke="#C8A96E" stroke-width=".6"/>
+            <circle cx="20" cy="20" r="2.5" fill="#C8A96E"/>
+          </svg>
+          <p style="
+            font-family:'Playfair Display',serif;
+            font-size:.82rem; font-weight:700;
+            color:#C8A96E; letter-spacing:.18em;
+            text-align:center; line-height:1.6; margin:0;
+          ">GROOVE<br><span style="color:rgba(245,230,200,.55);font-size:.68rem;letter-spacing:.22em;">CAFÉ</span></p>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

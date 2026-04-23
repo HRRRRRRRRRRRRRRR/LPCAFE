@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Groove Café 오시는길 — 서울 마포구 홍대 인근">
+  <title>오시는길 — GROOVE CAFÉ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232C1810'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23C8A96E' stroke-width='2'/><circle cx='50' cy='50' r='8' fill='%23C8A96E'/></svg>">
+
+  <!-- Leaflet CSS (SRI 제거 — file:// 프로토콜 호환) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* map-wrap — flex·배경 완전 제거, 명시적 높이 */
+    .map-wrap {
+      display: block !important;
+      height: 500px !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      background: none !important;   /* 갈색 그라데이션 제거 */
+      overflow: hidden !important;
+    }
+
+    /* Leaflet 컨테이너 — 절대 px 높이 */
+    #map-canvas {
+      width: 100%;
+      height: 500px;
+      border-radius: 4px;
+      display: block;
+      background: #e8e0d4;           /* 타일 로딩 전 임시 배경 */
+    }
+
+    /* Custom marker */
+    .groove-marker {
+      background: #8B5E3C;
+      border: 3px solid #F5E6C8;
+      border-radius: 50% 50% 50% 0;
+      width: 28px;
+      height: 28px;
+      transform: rotate(-45deg);
+      box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    }
+
+    /* Popup custom style - applied via JS after map init */
+    .leaflet-popup-content-wrapper {
+      background: #2C1810 !important;
+      color: #F5E6C8 !important;
+      border-radius: 4px !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,.45) !important;
+      border: 1px solid rgba(200,169,110,.25) !important;
+    }
+
+    .leaflet-popup-content {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: .85rem;
+      line-height: 1.85;
+      color: rgba(245,230,200,.88);
+      margin: 14px 18px !important;
+    }
+
+    .leaflet-popup-content strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #C8A96E;
+      margin-bottom: 4px;
+      letter-spacing: .03em;
+    }
+
+    .leaflet-popup-tip-container .leaflet-popup-tip {
+      background: #2C1810 !important;
+    }
+
+    .leaflet-popup-close-button {
+      color: #C8A96E !important;
+      font-size: 1.1rem !important;
+      top: 8px !important;
+      right: 10px !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════ NAVBAR ════════════════ -->
+  <nav class="navbar scrolled-force scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18.5" stroke="#C8A96E" stroke-width="1"/>
+          <circle cx="20" cy="20" r="12" stroke="#C8A96E" stroke-width=".6" stroke-dasharray="2.5 2.5"/>
+          <circle cx="20" cy="20" r="6" stroke="#C8A96E" stroke-width=".6"/>
+          <circle cx="20" cy="20" r="2.5" fill="#C8A96E"/>
+        </svg>
+        <span class="nav-logo-text">GROOVE <span>CAFÉ</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="menu.html">메뉴</a></li>
+        <li><a href="location.html" class="active">오시는길</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button class="mobile-menu-close">✕</button>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">홈</a></li>
+      <li><a href="menu.html">메뉴</a></li>
+      <li><a href="location.html">오시는길</a></li>
+    </ul>
+  </div>
+
+  <!-- ════════════════ PAGE HERO ════════════════ -->
+  <div class="page-hero">
+    <div class="page-hero-bg-grain"></div>
+    <div class="container page-hero-inner">
+      <p class="page-hero-kicker">Find Us</p>
+      <h1 class="page-hero-title">오시는길</h1>
+      <p class="page-hero-sub">서울 마포구 홍대 인근에 위치한 Groove Café에서 여러분을 기다립니다.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════ LOCATION SECTION ════════════════ -->
+  <section class="location-section">
+    <div class="container">
+
+      <div class="location-grid">
+
+        <!-- Leaflet Map -->
+        <div class="fade-left">
+          <div class="map-wrap">
+            <div id="map-canvas"></div>
+          </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-stack fade-right">
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div class="info-icon">📍</div>
+              <p class="info-card-title">주소</p>
+            </div>
+            <div class="info-card-body">
+              서울특별시 마포구 어울마당로 123<br>
+              그루브빌딩 1–2층
+              <span style="display:block;font-size:.78rem;color:#aaa;margin-top:4px;">우편번호 04029</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div class="info-icon">🕐</div>
+              <p class="info-card-title">영업시간</p>
+            </div>
+            <div class="hours-table">
+              <div class="hours-row">
+                <span class="hours-day">월 – 금</span>
+                <span class="hours-time">11:00 – 22:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">토요일</span>
+                <span class="hours-time">10:00 – 23:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">일요일</span>
+                <span class="hours-time">10:00 – 22:00</span>
+              </div>
+              <div class="hours-row" style="border:none;padding-top:10px;">
+                <span style="font-size:.78rem;color:#aaa;">※ 매월 첫째 월요일 정기휴무</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div class="info-icon">📞</div>
+              <p class="info-card-title">연락처</p>
+            </div>
+            <div class="info-card-body">
+              Tel. 02-000-0000<br>
+              hello@groovecafe.kr
+              <span style="display:block;font-size:.78rem;color:#aaa;margin-top:4px;">문의 응대 10:00 – 19:00</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div class="info-icon">ℹ️</div>
+              <p class="info-card-title">이용 안내</p>
+            </div>
+            <div class="info-card-body">
+              반려동물 동반 가능 (테라스 한정)<br>
+              노트북 사용 가능 (좌석 제한 있음)<br>
+              단체 예약 문의는 이메일로 연락주세요
+            </div>
+          </div>
+
+        </div><!-- .info-stack -->
+      </div><!-- .location-grid -->
+
+      <!-- ─── Transport Section ─────────────────────── -->
+      <div class="transport-section fade-up">
+        <span class="label">찾아오는 방법</span>
+        <h2 class="section-title">교통 안내</h2>
+
+        <div class="transport-grid stagger-group">
+          <div class="transport-card">
+            <span class="transport-icon">🚇</span>
+            <p class="transport-type">지하철</p>
+            <p class="transport-desc">
+              2호선 홍대입구역 3번 출구<br>
+              도보 5분 거리<br>
+              <span class="transport-accent">— 가장 추천하는 방법</span>
+            </p>
+          </div>
+
+          <div class="transport-card">
+            <span class="transport-icon">🚌</span>
+            <p class="transport-type">버스</p>
+            <p class="transport-desc">
+              홍대입구역 정류장 하차<br>
+              271 · 273 · 5714번 탑승<br>
+              어울마당로 정류장 하차
+            </p>
+          </div>
+
+          <div class="transport-card">
+            <span class="transport-icon">🚗</span>
+            <p class="transport-type">자가용 · 주차</p>
+            <p class="transport-desc">
+              건물 내 주차장 없음<br>
+              인근 홍대 공영주차장 이용<br>
+              (도보 약 3분 거리)
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo">GROOVE <span>CAFÉ</span></p>
+          <p class="footer-tagline">음악이 흐르는 곳에서,<br>커피 한 잔의 여유를.</p>
+          <div class="footer-social">
+            <div class="social-icon">IG</div>
+            <div class="social-icon">YT</div>
+            <div class="social-icon">FB</div>
+          </div>
+        </div>
+        <div>
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="menu.html">메뉴</a></li>
+            <li><a href="location.html">오시는길</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Hours</p>
+          <div class="footer-info">
+            <p>평일 &nbsp;11:00 – 22:00</p>
+            <p>주말 &nbsp;10:00 – 23:00</p>
+            <p style="font-size:.8rem;opacity:.55;margin-top:8px;">매월 첫째 월요일 정기휴무</p>
+          </div>
+        </div>
+        <div>
+          <p class="footer-heading">Contact</p>
+          <div class="footer-info">
+            <p>서울특별시 마포구<br>어울마당로 123</p>
+            <p style="margin-top:10px;">Tel. 02-000-0000</p>
+            <p>hello@groovecafe.kr</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 Groove Café. All rights reserved.</p>
+        <p class="footer-copy">Portfolio Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="맨 위로">↑</button>
+
+  <!-- Leaflet JS (SRI 제거 — file:// 프로토콜 호환) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script src="script.js"></script>
+
+  <script>
+    // ── Leaflet Map Init (window.load 후 실행) ──────────────
+    window.addEventListener('load', function () {
+      const LAT  = 37.5563;
+      const LNG  = 126.9237;
+      const ZOOM = 16;
+
+      const map = L.map('map-canvas', {
+        center: [LAT, LNG],
+        zoom: ZOOM,
+        scrollWheelZoom: false,
+        zoomControl: false
+      });
+
+      // CARTO Voyager 타일 — Referer 정책 없음, 무료
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> ' +
+          '&copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+      }).addTo(map);
+
+      // 줌 컨트롤 우측 하단
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+      // 컨테이너 크기 재계산
+      setTimeout(() => map.invalidateSize(), 200);
+
+    // ── 펄스 원 (위치 강조) ────────────────────────────────
+    const pulseStyle = {
+      radius: 60,
+      color: '#C8A96E',
+      weight: 1.5,
+      opacity: 0.55,
+      fillColor: '#8B5E3C',
+      fillOpacity: 0.12
+    };
+    L.circle([LAT, LNG], pulseStyle).addTo(map);
+
+    // ── 커스텀 마커 ────────────────────────────────────────
+    const cafeIcon = L.divIcon({
+      className: '',
+      html: `
+        <div style="position:relative;width:44px;height:52px;">
+          <!-- 핀 몸통 -->
+          <div style="
+            position:absolute;
+            top:0;left:0;
+            width:40px;height:40px;
+            background:linear-gradient(135deg,#A07840,#8B5E3C);
+            border:3px solid #F5E6C8;
+            border-radius:50% 50% 50% 0;
+            transform:rotate(-45deg);
+            box-shadow:0 6px 20px rgba(0,0,0,.55);
+          "></div>
+          <!-- 그림자 -->
+          <div style="
+            position:absolute;
+            bottom:0;left:50%;
+            transform:translateX(-50%);
+            width:14px;height:5px;
+            background:rgba(0,0,0,.35);
+            border-radius:50%;
+            filter:blur(3px);
+          "></div>
+        </div>`,
+      iconSize:    [44, 52],
+      iconAnchor:  [22, 52],
+      popupAnchor: [0, -56]
+    });
+
+    // ── 마커 + 팝업 ─────────────────────────────────────────
+    const marker = L.marker([LAT, LNG], { icon: cafeIcon }).addTo(map);
+
+    // 길찾기 URL (네이버 지도 앱 / 웹)
+    const naverUrl =
+      `https://map.naver.com/v5/search/서울 마포구 어울마당로 123`;
+    const googleUrl =
+      `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
+
+    marker.bindPopup(`
+      <strong>GROOVE CAFÉ</strong>
+      서울특별시 마포구<br>
+      어울마당로 123, 그루브빌딩 1–2층<br>
+      <span style="color:#C8A96E;font-size:.76rem;">
+        ☕ 평일 11:00–22:00 &nbsp;·&nbsp; 주말 10:00–23:00
+      </span>
+      <div style="
+        display:flex;gap:8px;margin-top:12px;
+      ">
+        <a href="${naverUrl}" target="_blank" rel="noopener" style="
+          flex:1;text-align:center;padding:7px 0;
+          background:#03C75A;color:#fff;font-size:.74rem;
+          font-weight:700;letter-spacing:.05em;border-radius:3px;
+          text-decoration:none;
+        ">네이버 길찾기</a>
+        <a href="${googleUrl}" target="_blank" rel="noopener" style="
+          flex:1;text-align:center;padding:7px 0;
+          background:#4285F4;color:#fff;font-size:.74rem;
+          font-weight:700;letter-spacing:.05em;border-radius:3px;
+          text-decoration:none;
+        ">구글 길찾기</a>
+      </div>
+    `, { maxWidth: 240, minWidth: 220 }).openPopup();
+
+    }); // window load
+  </script>
+</body>
+</html>
